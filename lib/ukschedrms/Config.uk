@@ -1,0 +1,5 @@
+config LIBUKSCHEDRMS
+	bool "ukschedrms: [EXPERIMENTAL] Preemptive Rate-Monotonic Scheduler"
+	select LIBNOLIBC if !HAVE_LIBC
+	select LIBUKSCHED
+	select LIBUKLCPU

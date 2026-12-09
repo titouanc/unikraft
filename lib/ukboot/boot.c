@@ -77,6 +77,8 @@
 #endif /* CONFIG_LIBUKSCHED */
 #if CONFIG_LIBUKBOOT_INITSCHEDCOOP
 #include <uk/schedcoop.h>
+#elif CONFIG_LIBUKBOOT_INITSCHEDRMS
+#include <uk/schedrms.h>
 #endif /* CONFIG_LIBUKBOOT_INITSCHEDCOOP */
 #include <uk/lcpu.h>
 #include <uk/pm.h>
@@ -376,7 +378,9 @@ void uk_boot_entry(void)
 
 #if CONFIG_LIBUKBOOT_INITSCHED
 	uk_pr_info("Initialize scheduling...\n");
-#if CONFIG_LIBUKBOOT_INITSCHEDCOOP
+#if CONFIG_LIBUKBOOT_INITSCHEDRMS
+	s = uk_schedrms_create(a, sa, auxsa, a);
+#elif CONFIG_LIBUKBOOT_INITSCHEDCOOP
 	s = uk_schedcoop_create(a, sa, auxsa, a);
 #endif
 	if (unlikely(!s))

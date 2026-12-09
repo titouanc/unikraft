@@ -164,6 +164,12 @@ config LIBUKBOOT_INITSCHEDCOOP
 	help
 	  Initialize ukschedcoop as cooperative scheduler on the boot CPU.
 
+config LIBUKBOOT_INITSCHEDRMS
+	bool "[EXPERIMENTAL] Rate-monotonic Scheduler (RMS)"
+	select LIBUKSCHEDRMS
+	help
+	  Initialize ukschedrms as preemptive RT scheduler on the boot CPU.
+
 config LIBUKBOOT_INITNOSCHED
 	bool "None"
 
